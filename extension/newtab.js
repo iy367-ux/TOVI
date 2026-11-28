@@ -153,7 +153,7 @@ $("search-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const q = $("search-input").value.trim();
   if (!q) return;
-  const isUrl = /^(https?:\/\|[a-z0-9-]+\.[a-z]{2,})/i.test(q);
+  const isUrl = /^(https?:\/\/|[a-z0-9-]+\.[a-z]{2,})/i.test(q);
   location.href = isUrl
     ? q.startsWith("http")
       ? q
