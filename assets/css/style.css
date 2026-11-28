@@ -138,3 +138,18 @@ a:focus-visible,button:focus-visible{outline-color:var(--green-deep)}
 .mark-copy>p:not(.eyebrow){font-size:13px;line-height:1.95;color:#B9C6BC;max-width:540px}
 .mark-caption{display:block;margin-top:28px;padding-top:16px;border-top:1px solid rgba(213,221,214,.18);font:600 12px var(--display);color:#D5DDD6}
 @media(max-width:650px){.mark-grid{grid-template-columns:1fr;gap:28px;padding-top:40px}.mark-visual{min-height:210px}.mark-visual img{width:150px}.mark-copy h2{font-size:clamp(46px,11vw,62px)}}
+
+
+/* TOVI extension download */
+.download-section{background:#202D24;color:#D5DDD6}
+.download-section .section-label{border-color:rgba(213,221,214,.18);color:#B9C6BC}
+.download-grid{display:grid;grid-template-columns:1fr .72fr;gap:12%;align-items:end;padding-top:62px}
+.download-grid h2{font:700 clamp(50px,6.4vw,82px)/1.02 var(--display);letter-spacing:-.085em;margin:18px 0 0}
+.download-grid h2 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.085em;color:#D87945}
+.download-copy{max-width:420px}
+.download-copy>p{font-size:13px;line-height:1.9;color:#B9C6BC;margin:0 0 27px}
+.download-button{display:flex;align-items:center;justify-content:space-between;gap:35px;width:max-content;max-width:100%;padding:17px 20px;background:#D87945;color:#121A15;font-size:11px;font-weight:700;transition:transform .2s,background .2s}
+.download-button:hover{transform:translateY(-2px);background:#E58A57}
+.download-button span:last-child{font-size:17px}
+.download-note{display:block;margin-top:13px;font-size:9px;line-height:1.6;color:#AEBBB1}
+@media(max-width:650px){.download-grid{grid-template-columns:1fr;gap:28px;padding-top:42px}.download-grid h2{font-size:clamp(48px,11vw,62px)}}
