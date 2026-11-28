@@ -15,12 +15,10 @@ local.properties
 keystore.properties
 secrets.properties
 
-# OS/editor noise
+# OS/editor files
 .DS_Store
 Thumbs.db
-*.swp
-*.swo
+.vscode/
 
-# Local APKs and bundles
-*.apk
-*.aab
+# Chrome-generated extension metadata (recreated by Chrome)
+extension/_metadata/
