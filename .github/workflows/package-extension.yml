@@ -1,0 +1,32 @@
+name: Package TOVI Chrome Extension
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "extension/**"
+      - ".github/workflows/package-extension.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create extension ZIP
+        run: |
+          zip -r TOVI-Chrome-Extension.zip extension \
+            -x "extension/_metadata/*" \
+            -x "extension/_metadata/**"
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TOVI-Chrome-Extension
+          path: TOVI-Chrome-Extension.zip
+          if-no-files-found: error
+          retention-days: 90
