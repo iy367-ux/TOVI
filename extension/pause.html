@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TOVI — Pause</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="pause-body">
+  <main class="pause-card">
+    <span class="pause-tag">
+      <svg class="ico" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M10 9v6"></path>
+        <path d="M14 9v6"></path>
+      </svg>
+      <span id="pause-tag-text">Deliberate pause</span>
+    </span>
+
+    <h1 id="pause-heading">A moment before continuing.</h1>
+    <p class="pause-desc" id="pause-copy">
+      Your time boundary for this visit has been reached. Step back deliberately or choose your next action.
+    </p>
+
+    <div class="pause-stats">
+      <div class="pause-stat">
+        <small>SITE</small>
+        <strong id="stat-site">—</strong>
+      </div>
+      <div class="pause-stat">
+        <small>WALLET LEFT</small>
+        <strong id="stat-left">0m</strong>
+      </div>
+      <div class="pause-stat">
+        <small>MODE</small>
+        <strong id="stat-mode">Balanced</strong>
+      </div>
+    </div>
+
+    <div class="pause-actions" id="pause-actions"></div>
+  </main>
+  <script src="pause.js"></script>
+</body>
+</html>

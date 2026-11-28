@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; width: 324px; padding: 16px;
+  background-color: #17211B;
+  background-image: radial-gradient(340px 160px at 85% 0%, rgba(240, 146, 63, 0.08), transparent 70%);
+  color: #F2F6F1; font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.pop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.pop-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 19px; letter-spacing: -0.05em; }
+.pop-mark { width: 25px; height: 25px; border-radius: 8px; background: linear-gradient(145deg, rgba(82, 107, 89, 0.34), rgba(82, 107, 89, 0.14)); border: 1px solid rgba(195, 212, 197, 0.22); display: grid; place-items: center; font-size: 12px; }
+.pop-brand span span { color: #F0923F; }
+.pop-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 9px; letter-spacing: 0.08em; color: #C5D6C7; background: #1D2A22; border: 1px solid rgba(195, 212, 197, 0.16); padding: 3px 9px; border-radius: 999px; }
+.pop-tag.is-off { color: #F6A45A; border-color: rgba(240, 146, 63, 0.35); background: rgba(240, 146, 63, 0.14); }
+.pop-card { background: linear-gradient(180deg, rgba(36, 52, 43, 0.62) 0%, rgba(29, 42, 34, 0.96) 100%); border: 1px solid rgba(195, 212, 197, 0.12); border-radius: 16px; padding: 15px; margin-bottom: 10px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
+.pop-label-row, .pop-label { display: flex; justify-content: space-between; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; letter-spacing: 0.09em; color: #A6B5A8; }
+.pop-label-row span.is-low, .pop-clock.is-low { color: #F6A45A; }
+.pop-clock { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; font-size: 29px; font-weight: 500; letter-spacing: -0.04em; margin: 8px 0 10px; }
+.pop-track { height: 6px; border-radius: 999px; background: #121A15; overflow: hidden; }
+.pop-track i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #526B59 0%, #F0923F 100%); }
+.pop-track i.is-low { background: linear-gradient(90deg, #F0923F 0%, #F6A45A 100%); }
+.pop-sub { margin: 9px 0 0; font-size: 11px; color: #A6B5A8; font-variant-numeric: tabular-nums; }
+.pop-select { width: 100%; margin-top: 8px; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(195, 212, 197, 0.16); background: #17211B; color: #F2F6F1; font-family: inherit; font-size: 12px; }
+.pop-meta-line { display: flex; justify-content: space-between; align-items: center; margin-top: 11px; padding-top: 9px; border-top: 1px solid rgba(195, 212, 197, 0.1); font-size: 11px; color: #A6B5A8; }
+.pop-meta-line strong { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 500; color: #C5D6C7; }
+.pop-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.pop-btn { display: inline-flex; align-items: center; gap: 7px; background: #526B59; color: #F2F6F1; border: 1px solid rgba(195, 212, 197, 0.15); border-radius: 11px; padding: 9px 14px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.pop-btn:hover { background: #5F7C67; }
+.ico { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+.pop-link { color: #C5D6C7; font-size: 12px; font-weight: 500; text-decoration: none; }
+.pop-link:hover { color: #F2F6F1; }
+
+.pop-logo-img {
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}

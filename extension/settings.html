@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TOVI — Settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main class="settings-wrap">
+    <a class="btn-ghost" href="newtab.html">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+      <span>Back to TOVI Home</span>
+    </a>
+
+    <div class="settings-head">
+      <p class="nt-eyebrow">Boundaries &amp; Brave ad-block style</p>
+      <h1>Settings</h1>
+      <p>Add distractive sites for time tracking or hard blocking, manage per-site ad-block allowlist exceptions, and keep all data local on this device (broad host access is used to enforce rules across your tracked domains).</p>
+    </div>
+
+    <section class="settings-card">
+      <div class="settings-row">
+        <div class="field">
+          <label for="allowance-input">Daily Time Wallet (minutes)</label>
+          <input class="input" id="allowance-input" type="number" min="5" max="720" step="1">
+        </div>
+
+        <div class="field">
+          <label for="mode-select">Focus mode</label>
+          <select class="select" id="mode-select">
+            <option value="gentle">Gentle — soft check-ins &amp; flexible pauses</option>
+            <option value="balanced">Balanced — firm limits &amp; 1 extension</option>
+            <option value="strict">Strict — purposeful session required</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sites-input">Tracked distractive sites (comma-separated domains)</label>
+        <input class="input" id="sites-input" type="text" placeholder="youtube.com, instagram.com, twitch.tv">
+      </div>
+
+      <div class="field">
+        <label for="blocked-sites-input">Hard-blocked distractive sites (comma-separated domains)</label>
+        <input class="input" id="blocked-sites-input" type="text" placeholder="9gag.com, news.ycombinator.com">
+      </div>
+
+      <div class="field">
+        <label for="exceptions-input">Ad-block allowlist sites (comma-separated domains where ads are allowed)</label>
+        <input class="input" id="exceptions-input" type="text" placeholder="example.com, creator-site.org">
+      </div>
+
+      <div class="toggle-grid">
+        <label class="toggle-item" for="shield-enabled-input">
+          <div>
+            <strong>Brave-style ad blocking</strong>
+            <span>Network ad/tracker rules, site blocks &amp; per-site allowlist</span>
+          </div>
+          <input id="shield-enabled-input" type="checkbox">
+        </label>
+
+        <label class="toggle-item" for="cosmetic-cleanup-input">
+          <div>
+            <strong>Cosmetic slot &amp; empty-frame cleanup</strong>
+            <span>Hide ad containers and collapse empty frames</span>
+          </div>
+          <input id="cosmetic-cleanup-input" type="checkbox">
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="cue-input">Personal return cue (max 160 characters)</label>
+        <textarea class="textarea" id="cue-input" maxlength="160"></textarea>
+      </div>
+
+      <div class="save-bar">
+        <button class="btn-primary" id="save-btn" type="button" disabled>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>
+          <span>Save preferences</span>
+        </button>
+        <span class="save-msg" id="save-msg"></span>
+      </div>
+    </section>
+
+    <section class="roadmap-box">
+      <strong>0.2.2 status:</strong> Timestamp-reconciled Time Wallet, Purposeful Sessions, scroll check-ins, per-site hard blocks, per-site ad-block exceptions, and best-effort ad blocking are active (YouTube ad delivery changes frequently and is not guaranteed). Shared Android Time Wallet sync, Community Themes, and TOVI Kids Mode remain on the roadmap.
+    </section>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

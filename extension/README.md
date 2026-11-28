@@ -1,11 +1,9 @@
-# TOVI Chrome Extension
+# TOVI Chrome Extension (0.2.2 — Brave Ad-Blocking Style)
 
-TOVI combines mindful browsing, focus management, usage limits and lightweight ad blocking.
+Load unpacked in Chrome (`chrome://extensions` -> **Developer mode** -> **Load unpacked**):
+1. Extract `tovi-chrome-extension/` from this ZIP.
+2. Select the `tovi-chrome-extension` folder in Chrome.
 
-## Features
-- Focus sessions
-- Website restrictions
-- Daily usage allowances
-- Ad blocking where supported
-- YouTube ad blocking where supported
-- Lightweight background processing
+Includes:
+- Brave-style ad blocking: network ad-server & ad-path rules (`rules.json`), per-site ad-block allowlist (`adBlockExceptions` via higher-priority `allow` rules), and DOM cosmetic slot + empty-frame cleanup (`MutationObserver`).
+- Custom distractive-site controls: add any domain for time tracking (`sites`) or hard blocking (`blockedSites` -> `pause.html`).
