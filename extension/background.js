@@ -400,6 +400,23 @@ async function handleMessage(msg, sender) {
       await syncShieldAndBlockedRules(next.shieldEnabled, next.blockedSites, next.adBlockExceptions);
       return { ok: true, state: next };
     }
+    case "clear-all-data": {
+      // Remove only TOVI-owned local state and dynamic rules. The bundled static
+      // ad/tracker ruleset is configuration, not user data, and remains installed.
+      await chrome.storage.local.remove([STORAGE_KEY, "toviCalmCfg"]);
+      try {
+        const dynamicRules = await chrome.declarativeNetRequest.getDynamicRules();
+        const removeRuleIds = dynamicRules
+          .map((rule) => rule.id)
+          .filter((id) => id >= BLOCK_RULE_ID_START);
+        if (removeRuleIds.length) {
+          await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds });
+        }
+      } catch {
+        return { ok: false, error: "TOVI could not clear its custom blocking rules." };
+      }
+      return { ok: true };
+    }
     case "log-checkpoint": {
       const s = await reconcileState(now);
       const ledger = [
