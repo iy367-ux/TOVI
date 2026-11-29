@@ -24,6 +24,10 @@ We are auditing permissions, dependencies, storage and network behaviour before 
 
 There are no official stable downloads yet. Only builds published through the Releases page should be treated as official releases.
 
+## Keep Android open
+
+Android developers should read [Keep Android Open](https://keepandroidopen.org/), a campaign raising concerns about proposed Android developer verification requirements and their potential impact on independent app distribution and user choice. We encourage developers and users to understand the proposal and its implications for installing apps outside established app stores.
+
 ## Development
 
 TOVI is actively being developed. This repository contains project materials and development source; interfaces, capabilities and availability may change before release.
