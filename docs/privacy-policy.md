@@ -61,11 +61,9 @@ This statement does not cover information you independently submit to third-part
 
 ## 6. Retention and deletion
 
-The extension's local data remains in the browser profile while it is stored there. The current release work still needs a clearly exposed **Delete all TOVI data** control and a verified deletion flow covering both `chrome.storage.local` and the New Tab's `localStorage`.
+The extension's local data remains in the browser profile while it is stored there. The Settings page now includes a **Delete all TOVI data** action. It asks for confirmation, removes the extension's main state and New Tab configuration from `chrome.storage.local`, removes the New Tab's `quietTab` entry from `localStorage`, and clears TOVI's custom dynamic blocking rules. The bundled static ad/tracker rules remain installed because they are extension configuration, not personal data.
 
-Until that feature is implemented and tested, do not assume that every TOVI setting, note or usage record can be erased from one in-app control. Removing the extension or clearing its site/extension data through Chrome may remove some or all extension data, but users should verify the result in their own browser.
-
-A future release must document the exact deletion steps and test that deletion removes all TOVI-owned local keys and related dynamic rules.
+This deletion flow has been added to the source but still requires runtime testing in Chrome before it can be described as fully verified. Open TOVI Settings, choose **Delete all TOVI data**, and confirm. TOVI pages are then reloaded so open dashboard pages do not continue showing stale saved data.
 
 ## 7. Security
 
