@@ -26,7 +26,9 @@ There are no official stable downloads yet. Only builds published through the Re
 
 ## Keep Android open
 
-Android developers should read [Keep Android Open](https://keepandroidopen.org/), a campaign raising concerns about proposed Android developer verification requirements and their potential impact on independent app distribution and user choice. We encourage developers and users to understand the proposal and its implications for installing apps outside established app stores.
+We stand against Google's proposed Android developer verification requirements. Android's openness is one of its defining strengths: users should be able to install software they choose, and independent developers should be able to build and distribute apps without unnecessary gatekeeping. Requiring developers to register with and be approved by a central authority risks undermining that freedom, restricting independent distribution and making it harder for small developers to reach users.
+
+We support [Keep Android Open](https://keepandroidopen.org/) and urge Android developers, users and the wider community to read the campaign, speak out and defend the open Android ecosystem. **Android should remain open.**
 
 ## Development
 
