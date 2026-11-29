@@ -18,6 +18,36 @@
 
   chrome.runtime.sendMessage({ type: "get-state" }).then(fill).catch(() => {});
 
+  $("clearDataBtn").addEventListener("click", async () => {
+    const status = $("privacyStatus");
+    const confirmed = window.confirm(
+      "Delete all TOVI data stored by this extension in this browser? Your usage totals, settings, notes, tasks, bookmarks and custom rules will be cleared. This cannot be undone."
+    );
+    if (!confirmed) return;
+
+    status.textContent = "Deleting TOVI data…";
+    const result = await chrome.runtime.sendMessage({ type: "clear-all-data" }).catch(() => null);
+    if (!result?.ok) {
+      status.textContent = "Could not clear all TOVI data. Please try again.";
+      return;
+    }
+
+    try { localStorage.removeItem("quietTab"); } catch {}
+    try { await chrome.storage.local.remove("toviCalmCfg"); } catch {}
+
+    status.textContent = "TOVI data cleared. Reloading TOVI pages…";
+    chrome.tabs.query({}).then((tabs) => {
+      const prefix = `chrome-extension://${chrome.runtime.id}/`;
+      for (const tab of tabs) {
+        if (tab.id !== undefined && typeof tab.url === "string" && tab.url.startsWith(prefix)) {
+          chrome.tabs.reload(tab.id);
+        }
+      }
+    }).catch(() => {
+      window.setTimeout(() => location.reload(), 700);
+    });
+  });
+
   $("saveBtn").addEventListener("click", async () => {
     const msg = $("statusMsg");
     const bad = [];
