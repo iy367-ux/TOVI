@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17211b">
+<meta name="description" content="Read how TOVI handles information in its Chrome extension. No TOVI accounts, no TOVI backend, and local-first data storage.">
+<title>Privacy — TOVI</title>
+<link rel="icon" href="./assets/tovi-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/style.css">
+<style>
+.policy-hero{padding:155px max(8vw,calc((100vw - 900px)/2)) 65px;background:#121A15;border-bottom:1px solid rgba(213,221,214,.14)}
+.policy-hero .eyebrow{color:#D87945}.policy-hero h1{font:700 clamp(54px,8vw,92px)/.98 var(--display);letter-spacing:-.09em;margin:28px 0 20px}.policy-hero h1 em{font:400 1em Georgia,serif;color:#D87945}.policy-hero p{max-width:600px;color:#B9C6BC;font-size:14px;line-height:1.9}.policy-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;color:#9EADA1;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.policy-layout{max-width:900px;margin:0 auto;padding:70px 32px 110px;display:grid;grid-template-columns:190px 1fr;gap:70px}
+.policy-toc{position:sticky;top:35px;align-self:start;border-left:1px solid rgba(213,221,214,.2);padding-left:17px}.policy-toc strong{display:block;font-size:9px;letter-spacing:1.4px;color:#D87945;margin-bottom:17px}.policy-toc a{display:block;color:#AEBBB1;font-size:11px;line-height:1.6;margin:0 0 12px}.policy-toc a:hover{color:#D87945}
+.policy-content h2{font:700 23px var(--display);letter-spacing:-.7px;margin:38px 0 13px;color:#D5DDD6}.policy-content h2:first-child{margin-top:0}.policy-content p,.policy-content li{font-size:13px;line-height:1.95;color:#B9C6BC}.policy-content ul{padding-left:20px}.policy-content li{padding-left:5px;margin:6px 0}.policy-content strong{color:#E3EAE3}.policy-callout{padding:20px 22px;background:#202D24;border-left:2px solid #D87945;margin:25px 0}.policy-callout p{margin:0}.policy-content a{color:#D87945;text-decoration:underline;text-underline-offset:3px}.policy-footnote{margin-top:42px;padding-top:20px;border-top:1px solid rgba(213,221,214,.16);font-size:11px!important;color:#89988C!important}
+.policy-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px max(6.5vw,calc((100vw - 1280px)/2));border-top:1px solid rgba(213,221,214,.16);color:#AEBBB1;font-size:10px}
+@media(max-width:700px){.policy-hero{padding:125px 7% 50px}.policy-layout{display:block;padding:45px 7% 75px}.policy-toc{position:static;display:flex;flex-wrap:wrap;gap:10px 17px;border-left:0;border-bottom:1px solid rgba(213,221,214,.16);padding:0 0 18px;margin-bottom:35px}.policy-toc strong{width:100%;margin-bottom:4px}.policy-toc a{margin:0}.policy-content h2{font-size:21px}.policy-footer{padding:22px 7%;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./index.html" aria-label="TOVI home"><img src="./assets/tovi-mark.svg" alt=""><span>tovi<span class="brand-dot">.</span></span></a>
+  <nav id="nav" aria-label="Main navigation">
+    <a href="./index.html#thinking">The thinking</a>
+    <a href="./index.html#principles">What matters</a>
+    <a href="./index.html#story">Our story</a>
+    <a href="./index.html#download">Extension</a>
+  </nav>
+  <a class="header-link" href="./index.html#download">Get TOVI <span>↗</span></a>
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+</header>
+<main>
+<section class="policy-hero">
+  <p class="eyebrow"><span class="eyebrow-rule"></span> A STRAIGHTFORWARD PROMISE</p>
+  <h1>Your data.<br><em>Your device.</em></h1>
+  <p>TOVI is built to work in your browser, not through a TOVI account or a remote TOVI backend. Here's what the Chrome extension uses, where it stays, and what happens when you clear it.</p>
+  <div class="policy-meta"><span>Chrome extension</span><span>Last updated · 29 November 2026</span><span>Version 17.2.0 · Pre-release</span></div>
+</section>
+<section class="policy-layout">
+  <aside class="policy-toc" aria-label="On this page">
+    <strong>ON THIS PAGE</strong>
+    <a href="#data">Information used</a><a href="#storage">Where it lives</a><a href="#no-server">No TOVI backend</a><a href="#permissions">Permissions</a><a href="#third-party">Third parties</a><a href="#deletion">Deletion</a><a href="#security">Security</a><a href="#contact">Questions</a>
+  </aside>
+  <article class="policy-content">
+    <div class="policy-callout"><p><strong>The short version:</strong> TOVI has no user accounts and no TOVI-operated backend server collecting your usage data. The extension is designed to keep its settings and usage information in your browser's local storage.</p></div>
+    <h2 id="data">1. Information the extension uses</h2>
+    <p>To provide its features, TOVI may process:</p>
+    <ul>
+      <li><strong>Website activity for limits:</strong> the active tab's URL is checked so TOVI can identify the current domain and calculate time spent on sites you choose to monitor. The tracking state uses domain and timing information; it is not intended to create a complete browsing-history database.</li>
+      <li><strong>Usage and focus information:</strong> daily totals, per-site totals, focus-session details and a limited session ledger.</li>
+      <li><strong>Your settings:</strong> monitored sites, site limits, blocked sites, ad-block exceptions, boundary mode, reminders and Shield preferences.</li>
+      <li><strong>New Tab information:</strong> optional name, bookmarks, search-engine choice, clock preferences, theme, accent colour, tasks, events and notes.</li>
+    </ul>
+    <p>Some of this information can be personal. For example, you may choose a sensitive site to monitor or write personal information in a note.</p>
+
+    <h2 id="storage">2. Where your information lives</h2>
+    <p>The extension stores its main settings and usage state with Chrome's <code>chrome.storage.local</code>. The New Tab dashboard also uses the browser's <code>localStorage</code> and stores its configuration in <code>chrome.storage.local</code>.</p>
+    <p>These are storage areas in your browser profile on your device. TOVI does not need a remote database to provide its extension features.</p>
+    <div class="policy-callout"><p><strong>Local does not automatically mean encrypted.</strong> Someone with access to your unlocked computer or browser profile may be able to access locally stored extension data. Keep your device account protected.</p></div>
+
+    <h2 id="no-server">3. No TOVI backend or account</h2>
+    <p>TOVI is being built independently and does not operate a user-account service or a backend server for collecting extension usage data. The reviewed extension code contains no obvious analytics or telemetry upload calls.</p>
+    <p>TOVI does not intend to sell browsing activity, create advertising profiles from monitored-site activity, or transmit your usage totals, notes, tasks or focus history to a TOVI analytics service.</p>
+    <p>The TOVI website and source code are hosted through GitHub Pages and GitHub. Those hosting services may process ordinary website or repository access information under their own policies. That is separate from the extension sending your local usage data to TOVI.</p>
+
+    <h2 id="permissions">4. Why the extension asks for website access</h2>
+    <p>TOVI requests broad website access because time limits need to recognise which site is active, while network-level and cosmetic ad-blocking need to work across websites.</p>
+    <ul>
+      <li><strong>Tabs:</strong> checks the active tab and its URL for usage tracking and enforcement.</li>
+      <li><strong>Content scripts:</strong> apply cosmetic cleanup on websites; the YouTube script interacts with the YouTube player to attempt to handle ads.</li>
+      <li><strong>Declarative network rules:</strong> block requests that match the extension's ad/tracker rules. This is browser-side blocking, not an analytics upload.</li>
+      <li><strong>Storage and alarms:</strong> save settings and usage state and schedule resets.</li>
+    </ul>
+    <p>We aim to request only permissions needed for the features TOVI provides. Permission requirements may change as the extension develops.</p>
+
+    <h2 id="third-party">5. Websites and third-party services</h2>
+    <p>When you submit a search from the New Tab page, your query goes to the search provider you selected. When you open a bookmark or visit a website, that destination receives the normal request associated with your visit. Chrome, your operating system, your network provider and websites you visit have their own data practices, which TOVI cannot control.</p>
+
+    <h2 id="deletion">6. Deleting your TOVI data</h2>
+    <p>The extension's Settings page includes a <strong>Delete all TOVI data</strong> action. The source implementation is intended to remove TOVI's main state and New Tab configuration from <code>chrome.storage.local</code>, remove the New Tab's <code>quietTab</code> entry from <code>localStorage</code>, and clear TOVI's custom dynamic blocking rules.</p>
+    <p>The bundled static ad/tracker rules remain installed because they are extension configuration, not personal data. The deletion flow has been added to the source but still needs runtime testing in Chrome before it can be described as fully verified.</p>
+
+    <h2 id="security">7. Security and policy changes</h2>
+    <p>TOVI aims to minimise the information it handles and keep it on your device. No software or local-storage design can guarantee absolute security. Protect your device, keep Chrome updated and avoid sharing an unlocked browser profile.</p>
+    <p>If TOVI's data practices change, this policy should be updated before or alongside the affected release. This policy currently applies only to the Chrome extension, not the Android app or other TOVI products.</p>
+
+    <h2 id="contact">8. Questions or privacy concerns</h2>
+    <p>For questions or to report a privacy concern, open an issue in the <a href="https://github.com/iy367-ux/TOVI/issues">TOVI GitHub repository</a>. Please don't include passwords, private browsing details or other sensitive personal information in a public issue.</p>
+    <p class="policy-footnote">Pre-release note: this policy reflects a review of selected extension source files. The complete source, dependencies, final packaged build and Chrome runtime behaviour still need to be checked before public release. Last updated 29 November 2026.</p>
+  </article>
+</section>
+</main>
+<footer class="policy-footer">
+  <a class="brand" href="./index.html"><img src="./assets/tovi-mark.svg" alt=""><span>tovi<span class="brand-dot">.</span></span></a>
+  <span>Make room for your life.</span>
+  <a class="footer-top" href="./index.html">Back to TOVI ↗</a>
+</footer>
+<script>
+const menu=document.querySelector('.menu'),nav=document.querySelector('#nav');
+if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});}
+</script>
+</body>
+</html>
