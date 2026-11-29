@@ -12,7 +12,7 @@ TOVI is being developed with a local-first approach. The Chrome extension's revi
 
 The extension needs website access to identify monitored domains, enforce limits and apply its ad-blocking features. Local browser storage is not the same as encrypted storage, and searches or visits you initiate still connect to the search provider or destination website you choose.
 
-We are auditing permissions, dependencies, storage and network behaviour before making stronger privacy or security claims. A complete deletion control and its verification are also part of the pre-release privacy work.
+We are auditing permissions, dependencies, storage and network behaviour before making stronger privacy or security claims. The extension Settings page now includes a control to delete TOVI's local data; its behaviour still needs to be verified in Chrome before release.
 
 - **[Read the TOVI Chrome Extension Privacy Policy](docs/privacy-policy.md)** — pre-release draft; applies only to the Chrome extension.
 - **[Browse the extension source](extension/)**
