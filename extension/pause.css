@@ -1,0 +1,15 @@
+body { min-height: 100vh; display: grid; place-items: center; padding: 32px; }
+.stage { width: min(480px, 100%); position: relative; }
+.corner { position: fixed; top: 28px; left: 32px; font-size: 19px; }
+
+.pause-mark { display: flex; gap: 12px; margin-bottom: 36px; }
+.pause-mark i { width: 11px; height: 46px; border-radius: 6px; background: var(--accent); animation: breathe 7s ease-in-out infinite; }
+.pause-mark i:nth-child(2) { animation-delay: 0.35s; }
+@keyframes breathe { 0%, 100% { opacity: 0.45; transform: scaleY(0.92); } 50% { opacity: 1; transform: scaleY(1); } }
+
+h1 { font: 500 clamp(32px, 6vw, 44px)/1.1 var(--serif); letter-spacing: -0.02em; margin: 0 0 14px; }
+.msg { font: 400 18px/1.55 var(--serif); color: var(--muted); margin: 0 0 30px; max-width: 40ch; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.row .btn[hidden] { display: none; }
+.err { min-height: 1.5em; margin: 14px 0 0; font-size: 13px; color: var(--danger); }
+.sign { margin: 44px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font: italic 400 15px/1.5 var(--serif); color: var(--muted); }

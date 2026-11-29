@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New tab</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFAElEQVR42u3dCVITQRTGca6BuLIFQhayEPZ9XwUFQVEQFIVjeA4P5LHGmqSyWvR71vTM0F9/XfVO8Pu7JHnT09fHw8PDw8OjP/2FoaC/2DnDwbPJnimNtGag3DmjwUCle55XM90zFc5Ya17UOmZ6vGtezoSTbc9s50wEr+Z6Zj7XNa8Xwsk3ZrF73iwVumc5nGJrBleaM9mY1fYMrYVTas96c8r1Gd7omc1K14xshVNtzHbnTAWjOz2zG04tiBl9MKjDE/9J4jcns9cY4nuMn9mbrg/xPcbP7DeG+B7jhzN2MBMQ32P85hDfY/z6HCojID4mfmNmA91nfOJD4usDID4k/viREADxsfGb83gAxIfHHz+a0wRAfFT88bdiAMRHxhcCID46vjEA4uPj6wMgPiR+9lgTAPFh8bPH80IAxIfGNwdAfHh8VQDEx8XPnggBEB8b3xgA8fHxsycLmgCIj4o/8U4MgPjI+EIAxEfHNwdAfHh8dQDEx8SfeL8oB0B8XHwxAOJj4xsDID4+vj4A4kPi5041ASSM/+vPby8nDXw5gBT+5HsbQAr4udMlQwAp/bXvdwDJ4gsBpPNvvr8BJI+fO1MEkPR/+HwOIGl8MYA0/rfvawBp4BsDSOujHgNIDj93tqwIIOHP+X4HkCx+/oMUQApf8vgbQPL45gBS+obP2wBSwFcHkOTXuwwgOfz8uSKApL/b9z2AJPHFANL4YcfnAJLGz5+vPB5AWr/q+RpAGvhCAOn8pOtvAMnjFy40AQD9nh8V6Sn+nh8FXw4AbJnDSgBA+OYAADd5IgcAhl+4WNUEgLPGZSsAFPzCRzEArB0+GwEg4QsB4C1wWtnbA8I3BoC4vWs1AAB8fQAgq9vWAgDBL35aUwQAtLfv6up2XPhyAGAPbbi6uh0XvjkAwCd2XF3djgtfHQDK41qurm7HhV+8VASA9Kyeq6vbceGLAaA9qOnq6nZc+MXL9ccDQHxK19XV7bjwJz8bA8B7RNvV1e248OUAwJ7Pd3V1Oy58cwCAlzO4urodF746AJSbOVxd3Y4Lf/LLhhwA0rUsrq5ux4UvBoB2J4+rq9tx4RsDQLyQydXV7bjw9QGA3Mbl6up2XPilK00AQFexWQsABL90tSkEAHYPn5UAgPDNAQBewhg5ADB8IQC8GzjtBICDX7pWBIB0/Wr0ALDwxQDQ7t6NGgAavjEAxIuXrQYAgF+63pICwLp121oAIPjlr8YA8K5ctxIAEL4cANh9+5EDAMM3BwD4sgWbASDgl28UASC9acNWACj45ZttcwBor1mxEQASvjEAxHfsRA0ADV8IAO8FS3YCwMGv3GoCAHq7VvQAsPDlAMBerWYlACB8cwCA79WLHAAYfuV2RwoA66WK9gLAwK98MwaA90ZNOwHg4IsBoL1ONXoAWPjGABDfpRs1ADR8fQCevEgZ8XO+Cb/6fVcRAPFh8eUAiA+Nbw6A+PD46gCIj4lfvVMEQHxc/OrdnjkA4mPjGwMgPj6+EADx0fGnfkgBEB8a3xwA8eHxlQEQHxV/6ue+FADxkfGFAIiPjm8MgPj4+PoAiA+JX7vXBEB8WPza/YEQAPGh8c0BEB8eXwiA+Oj4tQdDAM0IiO8pfniIj4v/HwEQHxG/9nAoB9CIgPje4rciIL6/+M1DfI/x/4mA+P7htyIgvr/47QiI7y1+7yG+o1/y8PDw8PDwtM9fW0KdHk3RhIUAAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <span class="wordmark"><img class="mark" src="assets/tovi-logo.png" alt="">tovi<b>.</b></span>
+      <div class="topbar-right">
+        <button class="link" id="toviStatusPill" type="button" title="Refresh from your TOVI usage"><span id="toviModeText">Balanced mode</span></button>
+        <button class="link" id="openSettings" type="button">Settings</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Today">
+      <div class="hero-text">
+        <h1 id="greetingLine">Hello.</h1>
+        <p class="wallet-line" id="walletLine"></p>
+        <div class="day-line" aria-hidden="true"><span id="dayLineFill"></span></div>
+        <p class="cue" id="returnCueText"></p>
+      </div>
+      <div class="clocks" id="clockRow" aria-label="Clocks"></div>
+    </section>
+
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" aria-label="Search or type a web address" placeholder="Search, or type an address" autocomplete="off">
+      <select class="engine" id="engineSelect" aria-label="Search engine">
+        <option value="Google">Google</option>
+        <option value="DuckDuckGo">DuckDuckGo</option>
+        <option value="Brave">Brave</option>
+        <option value="Startpage">Startpage</option>
+      </select>
+    </form>
+
+    <div class="layout">
+      <section class="left" aria-label="Bookmarks">
+        <nav class="tabs" id="tabs" aria-label="Bookmark groups"></nav>
+        <div class="app-grid" id="appGrid"></div>
+      </section>
+      <aside class="right">
+        <section class="panel">
+          <h2>Tasks</h2>
+          <div class="todo-list" id="todoList"></div>
+        </section>
+        <section class="panel">
+          <h2>Coming up</h2>
+          <div class="events" id="eventList"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button class="close" id="closeSettings" aria-label="Close settings">×</button>
+    </div>
+    <div class="settings-content">
+      <section class="setting-group">
+        <h3>You</h3>
+        <div class="fields">
+          <label class="field">Your name
+            <input id="nameField" maxlength="40" placeholder="What should we call you?">
+          </label>
+          <label class="field">Search engine
+            <select id="engineField">
+              <option>Google</option>
+              <option>DuckDuckGo</option>
+              <option>Brave</option>
+              <option>Startpage</option>
+            </select>
+          </label>
+          <label class="field">Theme
+            <select id="themeField">
+              <option value="tovi">TOVI green</option>
+              <option value="wine">Dark wine</option>
+              <option value="plum">Soft plum</option>
+              <option value="night">Midnight</option>
+            </select>
+          </label>
+          <label class="field">Accent colour
+            <input id="accentField" type="color" value="#81c79b">
+          </label>
+          <label class="field">Daily allowance (minutes)
+            <input id="walletMinutesField" type="number" min="5" max="480" step="5" value="60">
+          </label>
+          <label class="field">Boundary mode
+            <select id="focusModeField">
+              <option value="Gentle">Gentle</option>
+              <option value="Balanced">Balanced</option>
+              <option value="Strict">Strict</option>
+            </select>
+          </label>
+          <label class="field field-span-2">Your cue
+            <input id="returnCueField" maxlength="80" placeholder="What are you here for?">
+          </label>
+        </div>
+      </section>
+      <section class="setting-group">
+        <h3>Clocks</h3>
+        <div class="editor-list" id="clockEditor"></div>
+        <p class="zone-hint" id="clockZoneHint" hidden></p>
+        <button class="btn btn-quiet add-row" id="addClock" type="button">Add a clock</button>
+      </section>
+      <section class="setting-group">
+        <h3>Bookmarks</h3>
+        <div class="editor-list" id="appEditor"></div>
+        <button class="btn btn-quiet add-row" id="addApp" type="button">Add a bookmark</button>
+      </section>
+      <section class="setting-group">
+        <h3>Tasks</h3>
+        <div class="editor-list" id="todoEditor"></div>
+        <button class="btn btn-quiet add-row" id="addTodo" type="button">Add a task</button>
+      </section>
+      <section class="setting-group">
+        <h3>Coming up</h3>
+        <div class="editor-list" id="eventEditor"></div>
+        <button class="btn btn-quiet add-row" id="addEvent" type="button">Add an event</button>
+      </section>
+      <section class="setting-group">
+        <h3>Notes</h3>
+        <label class="field">Private notes, kept on this device
+          <textarea id="notesField" placeholder="A quiet place to think."></textarea>
+        </label>
+      </section>
+      <div class="modal-actions">
+        <button class="btn btn-quiet" id="cancelSettings" type="button">Cancel</button>
+        <button class="btn btn-primary" id="saveSettings" type="button">Save changes</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="newtab.js"></script>
+</body>
+</html>

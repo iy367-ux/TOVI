@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TOVI</title>
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="top">
+      <span class="wordmark"><img class="mark" src="assets/tovi-logo.png" alt="">tovi<b>.</b></span>
+      <button id="openOptions" type="button" class="link">Settings</button>
+    </header>
+
+    <section class="hero" aria-live="polite">
+      <p class="left"><span id="walletLeft" class="big">–</span><span class="unit">left today</span></p>
+      <div class="meter" aria-hidden="true"><div id="meterFill" class="meter-fill"></div></div>
+      <p id="walletOf" class="of"></p>
+      <p id="sessionStatus" class="session">No focus session running.</p>
+    </section>
+
+    <section class="block">
+      <div class="seg" role="group" aria-label="How firm TOVI should be">
+        <button type="button" data-mode="gentle" aria-pressed="false">Gentle</button>
+        <button type="button" data-mode="balanced" aria-pressed="true">Balanced</button>
+        <button type="button" data-mode="strict" aria-pressed="false">Strict</button>
+      </div>
+      <input type="hidden" id="modeSelect" value="balanced">
+      <p id="modeNote" class="note"></p>
+    </section>
+
+    <section class="block">
+      <label for="cueInput" class="lbl">Your cue</label>
+      <input id="cueInput" type="text" class="input" maxlength="140" placeholder="What are you here for?">
+      <label class="row"><span>Block ads and trackers</span><input type="checkbox" id="popupShieldToggle" class="switch"></label>
+      <label class="row"><span>Hide ad overlays</span><input type="checkbox" id="popupCosmeticToggle" class="switch"></label>
+    </section>
+
+    <section class="actions">
+      <button id="quickSessionBtn" type="button" class="btn btn-primary">Start 15 minutes</button>
+      <button id="checkpointBtn" type="button" class="btn btn-quiet">Take a breath</button>
+    </section>
+
+    <footer class="foot">
+      <p id="popupMsg" class="msg" aria-live="polite"></p>
+      <button id="openNewTab" type="button" class="link">Open new tab</button>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

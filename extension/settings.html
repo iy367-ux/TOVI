@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TOVI settings</title>
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <span class="wordmark"><img class="mark" src="assets/tovi-logo.png" alt="">tovi<b>.</b></span>
+      <h1>Settings</h1>
+      <p class="lede">Your rules, your rhythm. Changes apply as soon as you save.</p>
+    </header>
+
+    <section class="group">
+      <h2>Shield</h2>
+      <label class="row"><span>Block ads and trackers</span><input type="checkbox" id="shieldToggle" class="switch"></label>
+      <label class="row"><span>Hide ad overlays on pages</span><input type="checkbox" id="cosmeticToggle" class="switch"></label>
+    </section>
+
+    <section class="group">
+      <h2>Daily allowance</h2>
+      <p class="hint">The most time you want to spend on the sites you watch, across a day.</p>
+      <div class="inline"><input type="number" id="allowance" class="input num" min="5" max="1440" step="5"><span>minutes</span></div>
+    </section>
+
+    <section class="group">
+      <h2>Sites to watch</h2>
+      <p class="hint">One per line, then its daily limit in minutes: <code>youtube.com 60</code>. Past the limit, TOVI shows a pause.</p>
+      <textarea id="sitesBox" class="input" spellcheck="false"></textarea>
+    </section>
+
+    <section class="group">
+      <h2>Always blocked</h2>
+      <p class="hint">One site per line. These won’t load.</p>
+      <textarea id="blockedBox" class="input" spellcheck="false"></textarea>
+    </section>
+
+    <section class="group">
+      <h2>Ad blocking exceptions</h2>
+      <p class="hint">One site per line. TOVI leaves these alone.</p>
+      <textarea id="exceptionsBox" class="input" spellcheck="false"></textarea>
+    </section>
+
+    <div class="save-row">
+      <button id="saveBtn" type="button" class="btn btn-primary">Save changes</button>
+      <span id="statusMsg" class="status" aria-live="polite"></span>
+    </div>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

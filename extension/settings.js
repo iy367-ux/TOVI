@@ -1,0 +1,63 @@
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const DOMAIN = /^[a-z0-9.-]+\.[a-z]{2,}$/;
+  const clean = (raw) =>
+    String(raw || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+  const lines = (id) => $(id).value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+  function fill(s) {
+    $("shieldToggle").checked = s.shieldEnabled !== false;
+    $("cosmeticToggle").checked = s.cosmeticCleanup !== false;
+    $("allowance").value = Math.round((Number(s.dailyAllowanceSec) || 3600) / 60);
+    $("sitesBox").value = (s.sites || [])
+      .map((d) => `${d} ${Math.round((Number(s.siteLimitsSec?.[d]) || 1800) / 60)}`)
+      .join("\n");
+    $("blockedBox").value = (s.blockedSites || []).join("\n");
+    $("exceptionsBox").value = (s.adBlockExceptions || []).join("\n");
+  }
+
+  chrome.runtime.sendMessage({ type: "get-state" }).then(fill).catch(() => {});
+
+  $("saveBtn").addEventListener("click", async () => {
+    const msg = $("statusMsg");
+    const bad = [];
+    const sites = [];
+    const siteLimitsMin = {};
+    for (const line of lines("sitesBox")) {
+      const [rawDomain, rawMin] = line.split(/\s+/);
+      const d = clean(rawDomain);
+      if (!DOMAIN.test(d)) { bad.push(line); continue; }
+      sites.push(d);
+      if (rawMin && Number(rawMin) > 0) siteLimitsMin[d] = Number(rawMin);
+    }
+    const listOf = (id) => lines(id).map((l) => {
+      const d = clean(l);
+      if (!DOMAIN.test(d)) bad.push(l);
+      return d;
+    }).filter((d) => DOMAIN.test(d));
+
+    const blockedSites = listOf("blockedBox");
+    const adBlockExceptions = listOf("exceptionsBox");
+    if (bad.length) {
+      msg.style.color = "var(--danger)";
+      msg.textContent = `Not saved. Check: ${bad.slice(0, 3).join(", ")}`;
+      return;
+    }
+    const a = await chrome.runtime.sendMessage({
+      type: "update-wellness",
+      shieldEnabled: $("shieldToggle").checked,
+      cosmeticCleanup: $("cosmeticToggle").checked
+    }).catch(() => null);
+    const b = await chrome.runtime.sendMessage({
+      type: "update-settings",
+      sites,
+      siteLimitsMin,
+      blockedSites,
+      adBlockExceptions,
+      dailyAllowanceMin: Number($("allowance").value)
+    }).catch(() => null);
+    msg.style.color = a?.ok && b?.ok ? "" : "var(--danger)";
+    msg.textContent = a?.ok && b?.ok ? "Saved." : "Couldn’t save. Try again.";
+    if (b?.state) fill(b.state);
+  });
+})();
