@@ -9,6 +9,7 @@ on:
       - "privacy.html"
       - "preview.html"
       - "assets/**"
+      - "extension/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -40,6 +41,9 @@ jobs:
           cp privacy.html _site/
           cp preview.html _site/
           cp -R assets _site/assets
+          mkdir -p _site/extension
+          cd extension
+          zip -r "../_site/extension/TOVI - EXTENSION.zip" . -x "_metadata/*"
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
