@@ -174,3 +174,8 @@ a:focus-visible,button:focus-visible{outline-color:var(--green-deep)}
 .android-open-alert__inner>a span{font-size:15px}
 @media(max-width:900px){.android-open-alert{padding:20px 5vw}.android-open-alert__inner{grid-template-columns:1fr auto;gap:12px 24px}.android-open-alert__eyebrow{grid-column:1/-1}.android-open-alert__body p{max-width:none}}
 @media(max-width:650px){.android-open-alert{padding:22px 7%}.android-open-alert__inner{grid-template-columns:1fr;gap:15px}.android-open-alert__eyebrow{grid-column:auto}.android-open-alert__body h2{font-size:19px}.android-open-alert__inner>a{width:max-content;max-width:100%}}
+
+
+/* Keep the campaign notice clear of the absolutely positioned site header. */
+.android-open-alert{margin-top:84px}
+@media(max-width:650px){.android-open-alert{margin-top:70px}}
