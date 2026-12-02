@@ -213,7 +213,7 @@
     const domain = getDomain(urlStr);
     if (!domain) return "";
     if (typeof chrome === "undefined" || !chrome.runtime?.getURL) return "";
-    return `${chrome.runtime.getURL("/_favicon/")}?pageUrl=${encodeURIComponent(urlStr)}&size=64`;
+    return "";
   }
 
   function hexRgb(hex) {
