@@ -122,5 +122,5 @@
   });
 
   $("openOptions").addEventListener("click", () => chrome.runtime.openOptionsPage());
-  $("openNewTab").addEventListener("click", () => chrome.tabs.create({ url: "chrome://newtab" }));
+  $("openNewTab").addEventListener("click", () => chrome.tabs.create({ url: "about:newtab" }));
 })();
