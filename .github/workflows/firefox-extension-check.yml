@@ -26,11 +26,13 @@ jobs:
       - name: Lint Firefox extension
         run: web-ext lint --source-dir extension
       - name: Build Firefox package
-        run: web-ext build --source-dir extension --artifacts-dir web-ext-artifacts
+        run: |
+          web-ext build --source-dir extension --artifacts-dir web-ext-artifacts
+          mv web-ext-artifacts/*.zip web-ext-artifacts/tovi-firefox.xpi
       - name: Upload XPI
         uses: actions/upload-artifact@v4
         with:
           name: tovi-firefox-xpi
-          path: web-ext-artifacts/*.xpi
+          path: web-ext-artifacts/tovi-firefox.xpi
           if-no-files-found: error
           retention-days: 30
