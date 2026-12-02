@@ -14,14 +14,23 @@ on:
   workflow_dispatch:
 
 jobs:
-  lint:
+  validate-and-package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install web-ext
         run: npm install --global web-ext
       - name: Lint Firefox extension
         run: web-ext lint --source-dir extension
+      - name: Build Firefox package
+        run: web-ext build --source-dir extension --artifacts-dir web-ext-artifacts
+      - name: Upload XPI
+        uses: actions/upload-artifact@v4
+        with:
+          name: tovi-firefox-xpi
+          path: web-ext-artifacts/*.xpi
+          if-no-files-found: error
+          retention-days: 30
