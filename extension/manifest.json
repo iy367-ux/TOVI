@@ -9,7 +9,6 @@
     "alarms",
     "tabs",
     "idle",
-    "favicon",
     "declarativeNetRequest",
     "windows"
   ],
@@ -17,7 +16,9 @@
     "*://*/*"
   ],
   "background": {
-    "service_worker": "background.js"
+    "scripts": [
+      "background.js"
+    ]
   },
   "chrome_url_overrides": {
     "newtab": "newtab.html"
@@ -76,5 +77,11 @@
         "<all_urls>"
       ]
     }
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tovi-focus@iy367-ux.github.io",
+      "strict_min_version": "128.0"
+    }
+  }
 }
