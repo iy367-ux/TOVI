@@ -1,0 +1,27 @@
+name: Firefox extension validation
+
+on:
+  push:
+    branches: [firefox-port]
+    paths:
+      - "extension/**"
+      - ".github/workflows/firefox-extension-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "extension/**"
+      - ".github/workflows/firefox-extension-check.yml"
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install web-ext
+        run: npm install --global web-ext
+      - name: Lint Firefox extension
+        run: web-ext lint --source-dir extension --warnings-as-errors
