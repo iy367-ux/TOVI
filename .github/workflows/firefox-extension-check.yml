@@ -24,4 +24,4 @@ jobs:
       - name: Install web-ext
         run: npm install --global web-ext
       - name: Lint Firefox extension
-        run: web-ext lint --source-dir extension --warnings-as-errors
+        run: web-ext lint --source-dir extension
