@@ -1,21 +1,11 @@
-# TOVI Firefox port (work in progress)
+# Firefox port notes
 
-This folder is the Firefox-targeted build of TOVI, adapted from the Chrome extension in `extension/`.
+The Firefox build now uses the shared extension source in `../extension/`.
 
-## Current porting status
+- **Source of truth:** `extension/` (manifest, interface, background logic, content scripts, and rules).
+- **Build:** the `Firefox extension validation` workflow runs Mozilla's `web-ext lint`, builds the package, and uploads the `.xpi` artifact.
+- **Minimum Firefox version:** 142.0, required for the manifest's data-collection declaration.
 
-- Uses a Firefox-compatible Manifest V3 background script (not a Chromium service worker).
-- Includes Firefox's required Gecko extension ID and minimum version.
-- Reuses the existing TOVI interface and functionality files while browser API compatibility is being audited.
+Do not copy files into this folder. For local temporary testing, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…**, and select `extension/manifest.json`.
 
-## Important
-
-This is an in-progress port, not yet a tested or signed Firefox release. In particular, the current ad/tracker shield rules and any Chromium-specific API assumptions need validation in Firefox before installation is recommended.
-
-## Local testing
-
-1. Copy the contents of `extension/` into this folder, then use the Firefox manifest in this folder.
-2. Open `about:debugging#/runtime/this-firefox`.
-3. Choose **Load Temporary Add-on…** and select this folder's `manifest.json`.
-
-A temporary add-on is removed when Firefox restarts. For normal distribution, the package must be reviewed and signed by Mozilla Add-ons.
+The CI package is an unsigned development build. A normal public release still needs Mozilla Add-ons signing, and the extension needs real-browser testing before its focus tracking and blocking behaviour can be called verified.
