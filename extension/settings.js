@@ -37,7 +37,7 @@
 
     status.textContent = "TOVI data cleared. Reloading TOVI pages…";
     chrome.tabs.query({}).then((tabs) => {
-      const prefix = `chrome-extension://${chrome.runtime.id}/`;
+      const prefix = chrome.runtime.getURL("");
       for (const tab of tabs) {
         if (tab.id !== undefined && typeof tab.url === "string" && tab.url.startsWith(prefix)) {
           chrome.tabs.reload(tab.id);
