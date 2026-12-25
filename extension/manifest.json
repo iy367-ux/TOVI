@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TOVI Focus & Calm New Tab",
   "short_name": "TOVI",
-  "version": "17.2.0",
+  "version": "17.3.1",
   "description": "Mindful browsing boundaries, focus sessions, shield controls, and a calm customizable TOVI New Tab homescreen.",
   "permissions": [
     "storage",

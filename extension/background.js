@@ -284,6 +284,20 @@ async function handleMessage(msg, sender) {
     case "get-state": {
       return await reconcileState(now);
     }
+    case "start-strict-unlock": {
+      const state = await reconcileState(now);
+      if (state.mode !== "strict") return { ok: false, error: "Strict mode is not enabled." };
+      const strictUnlockId = `${now}-${Math.random().toString(36).slice(2)}`;
+      const next = { ...state, strictUnlockId, strictUnlockUntil: now + 60000, lastReconciledAt: now };
+      await chrome.storage.local.set({ [STORAGE_KEY]: next });
+      return { ok: true, state: next };
+    }
+    case "cancel-strict-unlock": {
+      const state = await reconcileState(now);
+      const next = { ...state, strictUnlockId: null, strictUnlockUntil: 0, lastReconciledAt: now };
+      await chrome.storage.local.set({ [STORAGE_KEY]: next });
+      return { ok: true, state: next };
+    }
     case "start-session": {
       const s = await reconcileState(now);
       const site = strictCanonicalDomain(msg?.site || "").domain;
@@ -351,12 +365,18 @@ async function handleMessage(msg, sender) {
     case "update-wellness": {
       const s = await reconcileState(now);
       const nextMode = VALID_MODES.has(msg?.mode) ? msg.mode : s.mode;
+      if (s.mode === "strict" && nextMode !== "strict" &&
+          !(s.strictUnlockId && msg?.strictUnlockId === s.strictUnlockId && Number(s.strictUnlockUntil) >= now)) {
+        return { ok: false, code: "STRICT_UNLOCK_REQUIRED", error: "Strict mode is locked. Open Settings and complete the 60-second unlock first." };
+      }
       const nextCue = typeof msg?.cue === "string" && msg.cue.trim() ? msg.cue.trim().slice(0, 140) : s.cue;
       const nextShield = typeof msg?.shieldEnabled === "boolean" ? msg.shieldEnabled : s.shieldEnabled;
       const nextCosmetic = typeof msg?.cosmeticCleanup === "boolean" ? msg.cosmeticCleanup : s.cosmeticCleanup;
       const next = {
         ...s,
         mode: nextMode,
+        strictUnlockId: nextMode === "strict" ? s.strictUnlockId : null,
+        strictUnlockUntil: nextMode === "strict" ? s.strictUnlockUntil : 0,
         cue: nextCue,
         shieldEnabled: nextShield,
         cosmeticCleanup: nextCosmetic,
@@ -368,6 +388,13 @@ async function handleMessage(msg, sender) {
     }
     case "update-settings": {
       const s = await reconcileState(now);
+      const editsLimits = Array.isArray(msg?.sites) ||
+        Number.isFinite(Number(msg?.dailyAllowanceMin)) ||
+        (msg?.siteLimitsMin && typeof msg.siteLimitsMin === "object");
+      if (s.mode === "strict" && editsLimits &&
+          !(s.strictUnlockId && msg?.strictUnlockId === s.strictUnlockId && Number(s.strictUnlockUntil) >= now)) {
+        return { ok: false, code: "STRICT_UNLOCK_REQUIRED", error: "Strict mode is locked. Complete the 60-second unlock before changing limits." };
+      }
       const sites = Array.isArray(msg?.sites) ? dedupeDomains(msg.sites) : s.sites;
       const blockedSites = Array.isArray(msg?.blockedSites) ? dedupeDomains(msg.blockedSites) : s.blockedSites;
       const adBlockExceptions = Array.isArray(msg?.adBlockExceptions)
@@ -394,6 +421,8 @@ async function handleMessage(msg, sender) {
         adBlockExceptions,
         dailyAllowanceSec,
         siteLimitsSec,
+        strictUnlockId: editsLimits ? null : s.strictUnlockId,
+        strictUnlockUntil: editsLimits ? 0 : s.strictUnlockUntil,
         lastReconciledAt: now
       };
       await chrome.storage.local.set({ [STORAGE_KEY]: next });

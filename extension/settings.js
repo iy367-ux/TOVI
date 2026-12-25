@@ -5,6 +5,22 @@
     String(raw || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
   const lines = (id) => $(id).value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 
+  let currentState = null;
+  let unlockId = null;
+  let unlockTimer = null;
+
+  function setLimitsDisabled(disabled) {
+    ["allowance", "sitesBox", "blockedBox", "exceptionsBox"].forEach((id) => { $(id).disabled = disabled; });
+    $("saveBtn").disabled = disabled;
+  }
+
+  function renderState(state) {
+    currentState = state;
+    $("strictUnlockGroup").hidden = state.mode !== "strict";
+    setLimitsDisabled(state.mode === "strict");
+    fill(state);
+  }
+
   function fill(s) {
     $("shieldToggle").checked = s.shieldEnabled !== false;
     $("cosmeticToggle").checked = s.cosmeticCleanup !== false;
@@ -16,7 +32,48 @@
     $("exceptionsBox").value = (s.adBlockExceptions || []).join("\n");
   }
 
-  chrome.runtime.sendMessage({ type: "get-state" }).then(fill).catch(() => {});
+  chrome.runtime.sendMessage({ type: "get-state" }).then(renderState).catch(() => {});
+
+  function stopUnlock(cancel = true) {
+    if (unlockTimer) window.clearInterval(unlockTimer);
+    unlockTimer = null;
+    unlockId = null;
+    if (cancel) chrome.runtime.sendMessage({ type: "cancel-strict-unlock" }).catch(() => {});
+    $("strictUnlockBtn").disabled = false;
+    $("strictUnlockBtn").textContent = "Start 60-second unlock";
+    $("strictUnlockStatus").textContent = "";
+    if (currentState?.mode === "strict") setLimitsDisabled(true);
+  }
+
+  $("strictUnlockBtn").addEventListener("click", async () => {
+    stopUnlock(false);
+    const started = await chrome.runtime.sendMessage({ type: "start-strict-unlock" }).catch(() => null);
+    if (!started?.ok) {
+      $("strictUnlockStatus").textContent = started?.error || "Couldn’t start the unlock.";
+      return;
+    }
+    unlockId = started.state.strictUnlockId;
+    const deadline = Number(started.state.strictUnlockUntil);
+    $("strictUnlockBtn").disabled = true;
+    setLimitsDisabled(true);
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      $("strictUnlockBtn").textContent = left ? `Unlocking in ${left}s` : "Unlock complete — save your changes";
+      $("strictUnlockStatus").textContent = left ? "Stay on this page. Leaving resets the wait." : "You can now save your limit changes.";
+      if (!left) {
+        window.clearInterval(unlockTimer);
+        unlockTimer = null;
+        setLimitsDisabled(false);
+      }
+    };
+    tick();
+    unlockTimer = window.setInterval(tick, 250);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && unlockId) stopUnlock(true);
+  });
+  window.addEventListener("pagehide", () => { if (unlockId) stopUnlock(true); });
 
   $("clearDataBtn").addEventListener("click", async () => {
     const status = $("privacyStatus");
@@ -84,10 +141,16 @@
       siteLimitsMin,
       blockedSites,
       adBlockExceptions,
-      dailyAllowanceMin: Number($("allowance").value)
+      dailyAllowanceMin: Number($("allowance").value),
+      strictUnlockId: unlockId
     }).catch(() => null);
     msg.style.color = a?.ok && b?.ok ? "" : "var(--danger)";
-    msg.textContent = a?.ok && b?.ok ? "Saved." : "Couldn’t save. Try again.";
-    if (b?.state) fill(b.state);
+    msg.textContent = a?.ok && b?.ok ? "Saved." : (b?.error || a?.error || "Couldn’t save. Try again.");
+    if (b?.state) {
+      if (unlockTimer) window.clearInterval(unlockTimer);
+      unlockTimer = null;
+      unlockId = null;
+      renderState(b.state);
+    }
   });
 })();

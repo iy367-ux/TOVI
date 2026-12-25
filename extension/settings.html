@@ -20,6 +20,13 @@
       <label class="row"><span>Hide ad overlays on pages</span><input type="checkbox" id="cosmeticToggle" class="switch"></label>
     </section>
 
+    <section class="group" id="strictUnlockGroup" hidden>
+      <h2>Strict mode unlock</h2>
+      <p class="hint">Strict mode protects your limits. To change them, start the 60-second unlock and stay on this Settings page until it finishes. Leaving this page resets the wait.</p>
+      <button id="strictUnlockBtn" type="button" class="btn btn-quiet">Start 60-second unlock</button>
+      <span id="strictUnlockStatus" class="status" aria-live="polite"></span>
+    </section>
+
     <section class="group">
       <h2>Daily allowance</h2>
       <p class="hint">The most time you want to spend on the sites you watch, across a day.</p>
