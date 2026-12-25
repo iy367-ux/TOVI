@@ -15,3 +15,11 @@ menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open"
 nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false")}));
 const year=$("year");if(year)year.textContent=new Date().getFullYear();
 $("refresh-releases")?.addEventListener("click",loadReleases);loadReleases();
+
+
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+ const targets=document.querySelectorAll(".section,.intro-band,.principles,.closing");
+ targets.forEach(el=>el.classList.add("reveal-pending"));
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}}),{threshold:.08});
+ targets.forEach(el=>observer.observe(el));
+}
