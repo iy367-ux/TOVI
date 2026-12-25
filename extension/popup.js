@@ -65,7 +65,8 @@
       mode: $("modeSelect").value,
       cue: $("cueInput").value,
       shieldEnabled: $("popupShieldToggle").checked,
-      cosmeticCleanup: $("popupCosmeticToggle").checked
+      cosmeticCleanup: $("popupCosmeticToggle").checked,
+      strictUnlockId: lastState?.strictUnlockId || null
     }).catch(() => null);
     if (res?.state) {
       renderState(res.state);
