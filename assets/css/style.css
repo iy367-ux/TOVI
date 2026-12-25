@@ -71,3 +71,5 @@
 @keyframes extension-float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(.4deg)}}
 
 .reveal-pending{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal-pending.is-visible{opacity:1;transform:translateY(0)}@media(prefers-reduced-motion:reduce){.reveal-pending{opacity:1;transform:none;transition:none}}
+
+.browser-install .source-note{font-size:12px;color:#aab7ac;margin:8px 0 15px}
