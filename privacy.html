@@ -1,6 +1,143 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy policy — TOVI</title><link rel="icon" href="./assets/tovi-mark.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="./tovi.css?v=20261226"></head>
-<body><div class="w"><nav><b><img src="./assets/tovi-mark.svg" alt="" width="34" height="34">tovi.</b><a href="./index.html">Home</a><a href="./index.html#download">Get TOVI</a><a class="license-badge" href="./LICENSE">GPL-3.0</a></nav><main class="doc"><h1>Privacy policy</h1><p>Last updated 26 December 2026. Covers the TOVI Android app (in development) and the TOVI extensions for Chrome and Firefox.</p><p><strong>In short:</strong> TOVI has no accounts, ads or analytics, and no TOVI server collects your data.</p>
-<h2>Android app</h2><p><strong>What it keeps on your device:</strong> the apps you select, the time spent in them each day, your allowance and your settings. It reads your list of installed apps so you can choose from it.</p><p><strong>Accessibility service:</strong> used to notice which app is in front and show the pause screen. It is set not to read screen content, messages or typing.</p><p><strong>Other permissions:</strong> the app also declares usage access and notifications for planned features.</p><p><strong>Network and backups:</strong> the app does not request internet access. Android’s backup or device-transfer features may copy TOVI’s data, depending on your device settings.</p>
-<h2>Chrome and Firefox extensions</h2><p><strong>What they use:</strong> the address of the sites you visit, to apply limits and blocking; time and focus totals; your limits and blocked sites; and anything you add to the new tab page, such as your name, bookmarks, tasks and notes.</p><p><strong>Where it lives:</strong> in your browser’s local storage. It is not sent to TOVI.</p><p><strong>Permissions:</strong> access to websites and tabs supports limits and ad blocking. Scripts on pages hide ads, including on YouTube.</p>
-<h2>Other services</h2><p>A search or site you open goes to that provider, under its own policy. This website is hosted on GitHub Pages and loads fonts from Google, so both receive ordinary request details such as your IP address. Browser and app stores have their own policies.</p><h2>Deleting your data</h2><p>On Android, clear TOVI’s storage in system settings or uninstall it, and remove any backup through your backup provider. In the extension, use “Delete all TOVI data” in Settings, or remove the extension.</p><h2>Changes and questions</h2><p>We will update this page when data practices change. Ask questions through <a href="https://github.com/iy367-ux/TOVI/issues">GitHub issues</a>. Issues are public, so leave out personal information.</p></main><footer>tovi. · Time, on your terms. <a class="license-badge" href="./LICENSE">GNU GPL-3.0 · Open source</a></footer></div></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101914">
+  <meta name="description" content="TOVI privacy policy: what stays on your device, what browser permissions are used for, and how to delete your data.">
+  <title>Privacy policy — TOVI</title>
+  <link rel="icon" href="./assets/tovi-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tovi.css?v=20261226">
+  <style>
+    .policy-hero{padding:82px 0 54px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+    .policy-hero:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-110px;top:-190px;background:radial-gradient(circle,rgba(125,228,209,.13),transparent 68%);pointer-events:none}
+    .policy-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:700}
+    .policy-hero h1{font-size:clamp(3.2rem,7vw,5.7rem);max-width:760px;margin:18px 0}
+    .policy-intro{font-size:18px;max-width:660px;line-height:1.75}
+    .policy-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:12px}
+    .policy-meta span{border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+    .policy-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:70px;padding:58px 0 110px;align-items:start}
+    .policy-toc{position:sticky;top:24px;border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(32,44,37,.55)}
+    .policy-toc b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:14px}
+    .policy-toc a{display:block;padding:8px 0;color:var(--muted);font-size:12px;text-decoration:none;border-bottom:1px solid rgba(213,221,214,.08)}
+    .policy-toc a:last-child{border:0}.policy-toc a:hover{color:var(--ink)}
+    .policy-content{max-width:760px;min-width:0}
+    .policy-summary{padding:25px 28px;border:1px solid rgba(131,201,157,.25);border-radius:20px;background:linear-gradient(135deg,rgba(131,201,157,.09),rgba(125,228,209,.035));margin-bottom:48px}
+    .policy-summary b{display:block;color:var(--sage);font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+    .policy-summary p{margin:0;color:var(--ink);font-size:16px;line-height:1.7}
+    .policy-section{padding:0 0 34px;margin:0 0 35px;border-bottom:1px solid var(--line);scroll-margin-top:30px}
+    .policy-section:last-of-type{border:0}
+    .policy-section h2{font:500 27px/1.2 "DM Sans",sans-serif;letter-spacing:-.035em;margin:0 0 15px}
+    .policy-section p,.policy-section li{font-size:14px;line-height:1.85;color:var(--muted)}
+    .policy-section p:last-child{margin-bottom:0}
+    .policy-section ul{padding-left:21px;margin:12px 0}
+    .policy-section li{padding:3px 0}
+    .policy-section strong{color:var(--ink);font-weight:600}
+    .policy-callout{padding:17px 20px;border-left:2px solid var(--violet);background:rgba(169,154,255,.07);border-radius:0 12px 12px 0;margin:18px 0}
+    .policy-callout p{margin:0}
+    .policy-contact{padding:25px 28px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+    .policy-contact h2{font:500 23px "DM Sans",sans-serif;margin-bottom:9px}
+    .policy-contact p{font-size:13px;margin:0}
+    .policy-footer{margin-top:20px;font-size:12px;color:var(--muted)}
+    @media(max-width:760px){.policy-hero{padding:58px 0 40px}.policy-intro{font-size:16px}.policy-layout{grid-template-columns:1fr;gap:30px;padding:35px 0 75px}.policy-toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.policy-toc b{grid-column:1/-1}.policy-section h2{font-size:23px}}
+    @media(max-width:420px){.policy-toc{grid-template-columns:1fr}.policy-summary,.policy-contact{padding:21px}.policy-section p,.policy-section li{font-size:13px}}
+  </style>
+</head>
+<body>
+  <div class="w">
+    <nav>
+      <a class="brand" href="./index.html"><img src="./assets/tovi-mark.svg" alt="" width="34" height="34">tovi<span class="brand-dot">.</span></a>
+      <div class="nav-links"><a href="./index.html">Home</a><a href="./index.html#download">Get TOVI</a></div>
+      <a class="license-badge" href="./LICENSE">GPL-3.0 <span>· Open source</span></a>
+    </nav>
+
+    <header class="policy-hero">
+      <p class="policy-kicker"><span class="eyebrow-dot"></span> Your data. Your choice.</p>
+      <h1>Privacy, without the <span class="gradient-text">guesswork.</span></h1>
+      <p class="policy-intro">TOVI is designed to help you be more intentional with your time — not to collect more of it. This page explains what the app and extensions access, where information is stored, and how you can clear it.</p>
+      <div class="policy-meta"><span>Privacy policy</span><span>Last updated 26 December 2026</span><span>Android · Chrome · Firefox</span></div>
+    </header>
+
+    <main class="policy-layout">
+      <aside class="policy-toc" aria-label="On this page">
+        <b>On this page</b>
+        <a href="#overview">The short version</a>
+        <a href="#android">Android app</a>
+        <a href="#extensions">Browser extensions</a>
+        <a href="#permissions">Permissions</a>
+        <a href="#website">Website & third parties</a>
+        <a href="#deleting">Deleting your data</a>
+        <a href="#changes">Changes & contact</a>
+      </aside>
+
+      <article class="policy-content">
+        <div class="policy-summary" id="overview">
+          <b>The short version</b>
+          <p>TOVI has no accounts, advertising or analytics. TOVI does not operate a server that receives your usage data. The information described below is stored locally on your device or in your browser.</p>
+        </div>
+
+        <section class="policy-section" id="android">
+          <h2>01. The Android app</h2>
+          <p><strong>Information stored on your device.</strong> TOVI stores the apps you select, daily usage totals, your allowance and your preferences locally on your Android device.</p>
+          <p><strong>Installed-app list.</strong> TOVI reads the list of installed apps so you can choose which apps to include in your setup.</p>
+          <p><strong>Accessibility service.</strong> The service is used to detect which app is currently in the foreground and display TOVI's pause screen. It is configured not to read screen content, messages or typing.</p>
+          <p><strong>Other permissions.</strong> The app declares usage-access and notification permissions for features that may be introduced or expanded. A permission being declared does not mean TOVI uses it to send your information to a server.</p>
+          <p><strong>Internet and backups.</strong> The Android app does not request internet access. Android backup or device-transfer features may copy TOVI data depending on your device and backup settings.</p>
+        </section>
+
+        <section class="policy-section" id="extensions">
+          <h2>02. Chrome & Firefox extensions</h2>
+          <p>The extensions use information needed to provide their features, including:</p>
+          <ul>
+            <li>The addresses of sites you visit, to apply your limits and blocking rules.</li>
+            <li>Time and focus totals, your limits and your blocked-site list.</li>
+            <li>Information you choose to add to the new tab page, such as your name, bookmarks, tasks and notes.</li>
+          </ul>
+          <p><strong>Local storage.</strong> This information is stored in your browser's local extension storage. It is not sent to TOVI.</p>
+          <p><strong>Page access.</strong> The extensions may run scripts on supported pages to provide their features, including hiding ads. Your browser and the websites you visit continue to operate under their own privacy policies.</p>
+        </section>
+
+        <section class="policy-section" id="permissions">
+          <h2>03. Permissions, in plain language</h2>
+          <p>Browser permissions for tabs and website access allow TOVI to recognise the active site and apply the limits or blocking rules you configure. Local storage keeps your settings and totals in your browser. Android's accessibility access supports foreground-app detection and the pause screen.</p>
+          <div class="policy-callout"><p>TOVI's permissions are intended to make its wellbeing features work. They are not permission to sell your browsing history or usage data — TOVI does not do that.</p></div>
+        </section>
+
+        <section class="policy-section" id="website">
+          <h2>04. This website & other services</h2>
+          <p>The TOVI website is hosted by GitHub Pages and loads typefaces from Google Fonts. When you visit, those providers may receive ordinary connection information such as your IP address and browser request details under their own policies.</p>
+          <p>If you follow a link to a search provider, website, browser store or another service, that service handles your visit under its own privacy policy. TOVI does not control the data practices of external services.</p>
+        </section>
+
+        <section class="policy-section" id="deleting">
+          <h2>05. Deleting your data</h2>
+          <p><strong>Android.</strong> Clear TOVI's app storage in Android settings or uninstall the app. If your device has backed up TOVI data, manage or delete that backup with your device's backup provider.</p>
+          <p><strong>Chrome & Firefox.</strong> Use <strong>Delete all TOVI data</strong> in the extension's Settings, or remove the extension from your browser.</p>
+        </section>
+
+        <section class="policy-section" id="changes">
+          <h2>06. Changes to this policy</h2>
+          <p>This policy will be updated if TOVI's data practices change. The date at the top indicates the latest revision. The policy describes the current app and extension behaviour to the best of our knowledge; planned features may change before release.</p>
+        </section>
+
+        <div class="policy-contact">
+          <h2>Questions about privacy?</h2>
+          <p>Open an issue on <a href="https://github.com/iy367-ux/TOVI/issues">GitHub</a>. Issues are public, so do not include personal, account or sensitive information.</p>
+        </div>
+        <p class="policy-footer">TOVI · Time, on your terms. · <a href="./LICENSE">GNU GPL-3.0 open-source licence</a></p>
+      </article>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="./index.html"><img src="./assets/tovi-mark.svg" alt="" width="28" height="28">tovi<span class="brand-dot">.</span></a>
+      <span>Time, on your terms.</span>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./LICENSE">GPL-3.0</a>
+      <a href="https://github.com/iy367-ux/TOVI">GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
