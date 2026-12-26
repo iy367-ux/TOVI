@@ -5,6 +5,7 @@ on:
     branches: [ "main" ]
     paths:
       - "README.md"
+      - "LICENSE"
       - "index.html"
       - "tovi.css"
       - "privacy.html"
@@ -39,6 +40,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
+          cp LICENSE _site/LICENSE
           cp tovi.css _site/
           cp privacy.html _site/
           cp preview.html _site/
