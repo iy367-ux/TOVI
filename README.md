@@ -1,10 +1,16 @@
 # TOVI
 
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-green.svg)](./LICENSE)
+
 **Time, on your terms.**
 
 TOVI is a digital-wellbeing product in development. We're exploring a more thoughtful relationship with everyday technology — with less noise, more intention, and more room for life beyond the screen.
 
 The Android experience is being developed first. Product details, release timing and availability will be shared when they are ready.
+
+## License
+
+TOVI is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. You may use, study, modify and redistribute the project under the terms of that licence. Distributed modified versions must comply with GPL-3.0, including applicable source-code requirements. See [`LICENSE`](./LICENSE) for the complete terms.
 
 ## Privacy by design
 
