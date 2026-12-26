@@ -103,3 +103,5 @@ footer{padding:30px 0 42px;border-top:1px solid var(--line);display:flex;align-i
 .intro-band{padding:60px 0}.features-section,.why-section,.download-section,.faq-section{padding:72px 0}.section-heading{margin-bottom:34px}.feature-grid,.why-section,.download-grid{grid-template-columns:1fr}.feature-card{grid-template-columns:40% 60%;min-height:210px}.feature-visual{min-height:210px}.feature-copy{padding:19px 16px}.feature-copy h3{font-size:21px}.feature-copy p{font-size:12px}.why-panel{min-height:260px;padding:27px}.why-panel p{font-size:19px}.free-section{padding:72px 10px}.download-card p{min-height:0}footer{gap:14px}.footer-brand{width:100%}}
 @media(max-width:390px){.feature-card{grid-template-columns:1fr}.feature-visual{min-height:175px}.hero-art{height:400px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.skip-link{position:absolute;left:16px;top:-60px;z-index:20;padding:9px 12px;background:var(--sage);color:#142018;font-weight:700}.skip-link:focus{top:12px}
