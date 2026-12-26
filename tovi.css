@@ -178,3 +178,63 @@ footer{font-size:13px}
  footer{gap:15px}
  .footer-brand{width:auto}
 }
+
+
+/* TOVI colour system: 60 / 30 / 10 */
+:root{
+  color-scheme:dark;
+  --bg:#141B17;
+  --surface:#26352C;
+  --surface-2:#1D2922;
+  --ink:#F2F4EF;
+  --muted:#AEB8AE;
+  --soft:#D5DDD6;
+  --line:rgba(242,244,239,.12);
+  --sage:#AAB7AC;
+  --sage-dark:#52665A;
+  --accent:#D4956E;
+  --radius:8px;
+}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--accent)}
+.gradient-text,.hero-accent{color:var(--ink)}
+.btn,.phone-primary,.skip-link{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#141B17;
+}
+.btn:hover{background:#E0A982;border-color:#E0A982}
+.license-badge{border-color:rgba(170,183,172,.38);color:var(--sage)}
+.license-badge:before{background:var(--sage)}
+.eyebrow,.aside-label,.feature-number,.platform-status.ready{color:var(--sage)}
+.status-dot,.eyebrow-dot{background:var(--sage)}
+.promise-mark,.platform-icon{color:var(--sage)}
+.feature-visual,.hero-art{background:var(--surface)}
+.wallet-visual,.insight-visual,.local-visual{background:var(--surface-2)}
+.why-panel,.free-section{background:var(--surface)}
+.signature{color:var(--sage)}
+.footer-license{color:var(--accent)}
+@media(prefers-color-scheme:light){
+  :root{
+    color-scheme:light;
+    --bg:#F7F5EF;
+    --surface:#E3E6DC;
+    --surface-2:#ECEDE6;
+    --ink:#1F2721;
+    --muted:#58645B;
+    --soft:#39463D;
+    --line:rgba(31,39,33,.15);
+    --sage:#65796A;
+    --sage-dark:#52665A;
+    --accent:#9A5634;
+  }
+  .btn,.phone-primary,.skip-link{color:#F7F5EF}
+  .btn:hover{background:#87492D;border-color:#87492D}
+  .phone,.hero-art{background:var(--surface)}
+  .phone{border-color:#9BA69B}
+  .phone:before{background:#9BA69B}
+  .breath-core{background:#AAB7AC}
+  .why-panel,.free-section,.feature-card{background:var(--surface)}
+  .wallet-visual,.insight-visual,.local-visual{background:var(--surface-2)}
+  .wallet-card{background:var(--surface);color:var(--ink)}
+}
