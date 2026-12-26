@@ -105,3 +105,76 @@ footer{padding:30px 0 42px;border-top:1px solid var(--line);display:flex;align-i
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 .skip-link{position:absolute;left:16px;top:-60px;z-index:20;padding:9px 12px;background:var(--sage);color:#142018;font-weight:700}.skip-link:focus{top:12px}
+
+
+/* Homepage: editorial, product-first layout */
+.hero{min-height:0;padding:112px 0 118px;grid-template-columns:1.15fr .85fr;gap:90px}
+.hero h1{font-size:clamp(3.8rem,7vw,6.2rem);max-width:680px;margin:20px 0 25px}
+.hero-accent{color:var(--ink)}
+.hero-lede{font-size:18px;max-width:520px}
+.availability-note{display:inline-flex;align-items:center;color:var(--soft);font-size:13px}
+.hero-footnote{font-size:13px;margin:25px 0 0;color:var(--muted)}
+.hero-aside{border-left:1px solid var(--line);padding:12px 0 12px 35px;max-width:330px}
+.aside-label{font-size:11px;letter-spacing:.15em;color:var(--sage);font-weight:700}
+.aside-statement{font:400 clamp(1.8rem,3vw,2.5rem)/1.18 var(--serif);color:var(--ink);margin:34px 0 18px}
+.aside-detail{font-size:15px;line-height:1.8;max-width:280px}
+.features-section,.download-section,.faq-section{padding:88px 0}
+.section-intro{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;align-items:end;margin-bottom:36px}
+.section-intro .eyebrow{grid-column:1/-1;margin-bottom:13px}
+.section-intro h2,.download-heading h2,.faq-heading h2{font-size:clamp(2.4rem,4.4vw,3.8rem);margin:0}
+.section-intro>p:last-child{max-width:340px;font-size:15px;margin:0 0 5px}
+.feature-list{border-top:1px solid var(--line)}
+.feature-row{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.feature-number{font-size:12px;letter-spacing:.12em;color:var(--sage);padding-top:7px}
+.feature-row h3{font:600 19px/1.3 var(--sans);letter-spacing:-.02em;margin:0 0 7px}
+.feature-row p{font-size:15px;line-height:1.75;max-width:680px;margin:0}
+.planned-note{font-size:13px;margin-top:23px}
+.download-section{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.download-heading{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:38px}
+.download-heading .eyebrow{margin-bottom:13px}
+.download-heading>p{max-width:390px;font-size:15px;margin:0 0 5px}
+.platform-list{border-top:1px solid var(--line)}
+.platform-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;align-items:center;padding:21px 0;border-bottom:1px solid var(--line)}
+.platform-row h3{font:600 17px/1.3 var(--sans);letter-spacing:0;margin:0 0 3px}
+.platform-row p{font-size:13px;margin:0}
+.platform-status{justify-self:start;font-size:13px;color:var(--muted)}
+.platform-status.ready{color:var(--sage)}
+.platform-row>a{justify-self:end;font-size:13px;font-weight:700;text-decoration:none}
+.open-source-note{font-size:13px;margin:24px 0 0}
+.faq-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.faq-heading .eyebrow{margin-bottom:13px}
+.faq-list{max-width:none}
+details{padding:19px 0}
+summary{font-size:15px}
+details p{font-size:14px;line-height:1.75}
+footer{font-size:13px}
+.footer-license{color:var(--sage);text-decoration:none}
+@media(max-width:900px){
+ .hero{gap:45px;padding:88px 0}
+ .faq-section{gap:35px}
+}
+@media(max-width:680px){
+ nav{gap:12px}
+ .nav-links{order:3;width:100%;justify-content:flex-start;gap:18px;overflow-x:auto;padding:5px 0 1px}
+ .nav-links a{font-size:12px;white-space:nowrap}
+ .license-badge{display:none}
+ .hero{grid-template-columns:1fr;padding:70px 0 76px;gap:40px}
+ .hero h1{font-size:clamp(3.5rem,15vw,5rem)}
+ .hero-lede{font-size:16px}
+ .hero-aside{max-width:none;padding:5px 0 5px 22px}
+ .aside-statement{margin:18px 0 10px;font-size:2rem}
+ .features-section,.download-section,.faq-section{padding:66px 0}
+ .section-intro,.download-heading,.faq-section{grid-template-columns:1fr;gap:17px}
+ .section-intro{margin-bottom:25px}
+ .section-intro>p:last-child{max-width:460px}
+ .feature-row{grid-template-columns:42px 1fr;gap:13px;padding:22px 0}
+ .feature-row p{font-size:14px}
+ .download-heading{margin-bottom:26px}
+ .platform-row{grid-template-columns:1fr auto;gap:8px 12px;padding:18px 0}
+ .platform-row>div{grid-column:1}
+ .platform-status{grid-column:2;grid-row:1;justify-self:end;text-align:right}
+ .platform-row>a{grid-column:1/-1;justify-self:start;margin-top:4px}
+ .faq-section{gap:25px}
+ footer{gap:15px}
+ .footer-brand{width:auto}
+}
