@@ -34,7 +34,7 @@ We support [Keep Android Open](https://keepandroidopen.org/) and urge Android de
 
 TOVI is actively being developed. This repository contains project materials and development source; interfaces, capabilities and availability may change before release.
 
-For product updates, use the official website. Detailed product plans and unreleased concepts are intentionally not documented here.
+For product updates, use the official website. To see current work, report a bug or propose a feature, use the [GitHub Issues page](https://github.com/iy367-ux/TOVI/issues). Features described on the website are labelled by their current development status.
 
 ---
 
