@@ -238,3 +238,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--a
   .wallet-visual,.insight-visual,.local-visual{background:var(--surface-2)}
   .wallet-card{background:var(--surface);color:var(--ink)}
 }
+
+.open-source-note strong{color:var(--accent);font-weight:700}
+.policy-hero:after{display:none}
+.policy-toc{background:var(--surface);border-radius:8px}
+.policy-summary{border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:8px}
+.policy-summary b{color:var(--accent)}
+.policy-callout{border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.policy-contact{border-radius:8px}
