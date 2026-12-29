@@ -49,7 +49,7 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:launchMode="singleTop"
-            android:taskAffinity="com.example.tovi.interruption"
+            android:taskAffinity="com.tovi.app.interruption"
             android:theme="@style/Theme.Tovi" />
 
         <!-- Real AccessibilityService to detect protected app launches and intervene immediately -->
