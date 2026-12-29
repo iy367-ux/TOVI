@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Official Forest Calm palette tokens -->
+    <color name="forest_bg">#FF17211B</color>
+    <color name="forest_surface">#FF202D25</color>
+    <color name="forest_track">#FF25322A</color>
+    <color name="forest_outline_variant">#FF28352D</color>
+    <color name="sage">#FF526B59</color>
+    <color name="mist_text">#FFD5DDD6</color>
+    <color name="mist_secondary">#FFA6B4A8</color>
+    <color name="mist_quiet">#FF8C9B8F</color>
+    <color name="soft_botanical">#FF83C99D</color>
+    <color name="on_soft_botanical">#FF102016</color>
+    <color name="botanical_tint_dark">#FF1F3829</color>
+    <color name="ember">#FFD87945</color>
+
+    <!-- Official Botanical Light palette token -->
+    <color name="botanical_light_bg">#FFEDEAE0</color>
+</resources>
