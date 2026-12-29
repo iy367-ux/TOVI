@@ -1,8 +1,8 @@
-# TOVI v1.0 — Release Notes
+# TOVI v1.0.1 — Release Notes
 
 **Release Date:** December 29, 2026  
-**Package ID:** `com.aistudio.tovi.fkrmwz`  
-**Version:** `1.0` (`versionCode = 1`)  
+**Package ID:** `com.tovi.app`  
+**Version:** `1.0.1` (`versionCode = 2`)  
 **Distribution:** GitHub-First Open Source Release  
 **Min Android:** 7.0 (API 24) · **Target SDK:** API 37
 
@@ -19,7 +19,7 @@
   - Small Time Wallet, Medium Time Wallet, Large Daily Overview, Purposeful Session, and Quick Actions.
   - Synchronized **Forest Calm** and **Botanical Light** themes with **Fraunces** and **DM Sans** typography and per-widget configuration.
 
-## Engineering Audit Fixes Included in v1.0
+## Engineering Audit Fixes Included in v1.0.1
 
 1. **Widget session finish calculation:** `FinishSessionAction` now subtracts wall-clock elapsed time since the last sync while running, matching `TogglePauseSessionAction`.
 2. **Session countdown drift:** Purposeful Session timers now anchor to wall-clock time instead of decrementing per tick, and widget sync runs whenever ≥30s have elapsed.
